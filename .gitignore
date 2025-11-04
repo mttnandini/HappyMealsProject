@@ -1,0 +1,14 @@
+# Ignore virtual environment
+venv/
+env/
+
+# Python cache & compiled files
+__pycache__/
+*.pyc
+
+# VSCode & system files
+.vscode/
+.DS_Store
+
+# Jupyter/temporary
+.ipynb_checkpoints/

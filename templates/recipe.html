@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{{ recipe.title }}</title>
+  <style>
+    body { font-family: Arial; background-color: #fafafa; margin: 20px; }
+    .step { margin-bottom: 10px; padding: 10px; background: white; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <h1>{{ recipe.title }}</h1>
+  <p><b>Calories:</b> {{ recipe.nutrition.calories }} | <b>Protein:</b> {{ recipe.nutrition.protein }} | <b>Fiber:</b> {{ recipe.nutrition.fiber }}</p>
+  <h3>Ingredients:</h3>
+  <ul>
+    {% for ing in recipe.ingredients %}
+      <li>{{ ing.name }} - {{ ing.qty }}</li>
+    {% endfor %}
+  </ul>
+
+  <h3>Steps:</h3>
+  {% for s in recipe.steps %}
+    <div class="step">{{ loop.index }}. {{ s }}</div>
+  {% endfor %}
+  <a href="/">🔙 Back to Home</a>
+</body>
+</html>

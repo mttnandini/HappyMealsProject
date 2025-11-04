@@ -1,0 +1,17 @@
+[
+  {
+    "id": 0,
+    "title": "Oats & Fruit Bowl",
+    "ingredients": [
+      {"name": "oats", "qty": "1/2 cup"},
+      {"name": "banana", "qty": "1"},
+      {"name": "milk", "qty": "1 cup"}
+    ],
+    "nutrition": {"calories": 300, "protein": 10, "fiber": 5},
+    "steps": [
+      "Boil milk and add oats.",
+      "Cook for 5 minutes.",
+      "Add sliced banana and serve warm."
+    ]
+  }
+]

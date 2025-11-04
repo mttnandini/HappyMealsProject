@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>HappyMeals 🍲 Your Personalized AI Chef</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f9f9;
+      margin: 40px;
+      color: #333;
+    }
+    h1 {
+      color: #2b6777;
+    }
+    input, select, textarea, button {
+      margin: 8px 0;
+      padding: 10px;
+      width: 100%;
+      max-width: 500px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      background-color: #52ab98;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #3b8b7b;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+    }
+    .result {
+      background-color: #eaf6f6;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>HappyMeals 🍲 Your Personalized AI Chef</h1>
+    <h3>Tell us your constraints:</h3>
+
+    <form action="/generate" method="post">
+      <label>Available Ingredients (comma-separated):</label>
+      <input type="text" name="ingredients" placeholder="e.g. chicken, spinach, rice">
+
+      <label>Max Cooking Time (in mins):</label>
+      <input type="number" name="time" placeholder="e.g. 30">
+
+      <label>Craving Type (e.g. Comfort Food, Spicy, Quick):</label>
+      <input type="text" name="craving" placeholder="e.g. spicy">
+
+      <label>Health Conditions (e.g. Diabetes, High Protein, Low Carb):</label>
+      <input type="text" name="health" placeholder="e.g. low carb">
+
+      <label>Preferred Language for Instructions:</label>
+      <input type="text" name="language" placeholder="e.g. English, Spanish">
+
+      <button type="submit">🍳 Generate My Recipe!</button>
+    </form>
+
+    {% if recipe %}
+    <div class="result">
+      <h3>Your Custom Recipe:</h3>
+      <p><b>Title:</b> {{ recipe.title }}</p>
+      <p><b>Ingredients:</b> {{ recipe.ingredients }}</p>
+      <p><b>Cooking Steps:</b></p>
+      <ul>
+        {% for step in recipe.steps %}
+        <li>{{ step }}</li>
+        {% endfor %}
+      </ul>
+      <p><b>Nutrition:</b> {{ recipe.nutrition }}</p>
+    </div>
+    {% endif %}
+  </div>
+</body>
+</html>
